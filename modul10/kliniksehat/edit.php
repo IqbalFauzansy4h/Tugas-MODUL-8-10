@@ -17,9 +17,9 @@
 
     <?php
     include "koneksi.php";
-    $no_pasien = $_GET['no_pasien'];
-    $query_mysql = mysql_query("SELECT * FROM pasien WHERE no_pasien='$no_pasien'") or die(mysql_error());
-    while ($data = mysql_fetch_array($query_mysql)) {
+    $no_pasien = mysqli_real_escape_string($koneksi, $_GET['no_pasien']);
+    $query_mysql = mysqli_query($koneksi, "SELECT * FROM pasien WHERE no_pasien='$no_pasien'") or die(mysqli_error($koneksi));
+    while ($data = mysqli_fetch_array($query_mysql)) {
     ?>
     <form action="update.php" method="post">
         <table>

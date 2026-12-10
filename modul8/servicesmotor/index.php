@@ -24,9 +24,9 @@
         </tr>
         <?php
         include "koneksi.php";
-        $query_mysql = mysql_query("SELECT * FROM service") or die(mysql_error());
+        $query_mysql = mysqli_query($koneksi, "SELECT * FROM service") or die(mysqli_error($koneksi));
         $nomor = 1;
-        while ($data = mysql_fetch_array($query_mysql)) {
+        while ($data = mysqli_fetch_array($query_mysql)) {
         ?>
         <tr>
             <td><?php echo $data['no_service']; ?></td>

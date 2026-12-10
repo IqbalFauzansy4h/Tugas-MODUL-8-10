@@ -17,9 +17,9 @@
 
     <?php
     include "koneksi.php";
-    $no_service = $_GET['no_service'];
-    $query_mysql = mysql_query("SELECT * FROM service WHERE no_service='$no_service'") or die(mysql_error());
-    while ($data = mysql_fetch_array($query_mysql)) {
+    $no_service = mysqli_real_escape_string($koneksi, $_GET['no_service']);
+    $query_mysql = mysqli_query($koneksi, "SELECT * FROM service WHERE no_service='$no_service'") or die(mysqli_error($koneksi));
+    while ($data = mysqli_fetch_array($query_mysql)) {
     ?>
     <form action="update.php" method="post">
         <table>

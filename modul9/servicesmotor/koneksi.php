@@ -1,7 +1,9 @@
 <?php
-// isi nama host, username mysql, dan password mysql anda
-$host = mysql_connect("localhost","root");
+// isi nama host, username mysql, password mysql, dan nama database anda
+$koneksi = mysqli_connect("localhost", "root", "", "servicesmotor");
 
-// isikan dengan nama database yang akan di hubungkan
-$db = mysql_select_db("servicesmotor");
+// cek koneksi
+if (!$koneksi) {
+    die("Koneksi database gagal: " . mysqli_connect_error());
+}
 ?>

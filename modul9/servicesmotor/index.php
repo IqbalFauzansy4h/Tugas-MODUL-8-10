@@ -25,7 +25,7 @@
     }
     ?>
     <br/>
-    <a class="tombol" href="Formulir_Servicesmotor.html">+ Tambah Data Baru</a>
+    <a class="tombol" href="input.php">+ Tambah Data Baru</a>
 
     <h3>Data user</h3>
     <table border="1" class="table">
@@ -38,8 +38,8 @@
         </tr>
         <?php
         include "koneksi.php";
-        $query_mysql = mysql_query("SELECT * FROM service") or die(mysql_error());
-        while ($data = mysql_fetch_array($query_mysql)) {
+        $query_mysql = mysqli_query($koneksi, "SELECT * FROM service") or die(mysqli_error($koneksi));
+        while ($data = mysqli_fetch_array($query_mysql)) {
         ?>
         <tr>
             <td><?php echo $data['no_service']; ?></td>
